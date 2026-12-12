@@ -1,25 +1,18 @@
+using HumintasCris.DTOs;
 using HumintasCris.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HumintasCris.Controllers;
 
 [ApiController]
-[Route("api/productos")]
-public class ProductosApiController : ControllerBase
+[Route("api/pedidos")]
+public class PedidosApiController(IPedidoRepository repo) : ControllerBase
 {
-    private readonly IProductoRepository _repo;
-    public ProductosApiController(IProductoRepository repo) => _repo = repo;
-
-    // SERVICIO 1: GET /api/productos/buscar?categoriaId=1&precioMax=100&soloDisponibles=true
-    [HttpGet("buscar")]
-    public async Task<IActionResult> Buscar(
-        [FromQuery] int? categoriaId,
-        [FromQuery] decimal? precioMax, 
-        [FromQuery] bool? soloDisponibles,
-        [FromQuery] string? termino)
+    [HttpPost]
+    public async Task<IActionResult> CrearPedido([FromBody] CrearPedidoDto pedidoDto)
     {
-        var resultado = await _repo.BuscarCatalogoAsync(categoriaId,
-            precioMax, soloDisponibles, termino);
-        return Ok(resultado);
+        var (exito, error, codigoHttp, resultado) = await repo.ProcesarPedidoAsync(pedidoDto);
+
+        return exito ? StatusCode(codigoHttp, resultado) : StatusCode(codigoHttp, new { mensaje = error });
     }
-} 
+}
