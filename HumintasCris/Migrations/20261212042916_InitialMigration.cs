@@ -118,7 +118,8 @@ namespace HumintasCris.Migrations
                 values: new object[,]
                 {
                     { 1, 1, "Huminta Hervida", 3.5m, 50 },
-                    { 2, 2, "Refresco de Pelón", 1.5m, 25 }
+                    { 2, 2, "Refresco de Pelón", 1.5m, 25 },
+                    { 3, 2, "Refresco de Linaza", 1.5m, 4 }
                 });
 
             migrationBuilder.InsertData(
