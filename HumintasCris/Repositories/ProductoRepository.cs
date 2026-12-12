@@ -12,10 +12,8 @@ public class ProductoRepository : IProductoRepository
     public ProductoRepository(HumintasCrisDbContext context) =>
         _context = context;
 
-    public async Task<IEnumerable<ProductoCatalogoDto>>
-        BuscarCatalogoAsync(
-            int? categoriaId, decimal? precioMax, bool? soloDisponibles,
-            string? termino)
+    public async Task<IEnumerable<ProductoCatalogoDto>> BuscarCatalogoAsync(
+        int? categoriaId, decimal? precioMax, bool? soloDisponibles, string? termino)
     {
         var query = _context.Productos.AsNoTracking().Include(p =>
             p.Categoria).AsQueryable();
