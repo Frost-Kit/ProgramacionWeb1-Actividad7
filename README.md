@@ -41,7 +41,7 @@ dotnet ef database update --project HumintasCris/HumintasCris.csproj
 ```bash
 dotnet run --project HumintasCris/HumintasCris.csproj
 ```
-5. Abra el navegador y e ingrese a la URL http://localhost:5108/swagger/index.html
+5. **Abra** el **navegador** e **ingrese a** la URL http://localhost:5108/swagger/index.html
 6. Probar los endpoints utilizando Swagger UI (habilitado en entorno de desarrollo según los paquetes incluidos) o las peticiones definidas en en el archivo `HumintasCris.http`.
 
 ---
