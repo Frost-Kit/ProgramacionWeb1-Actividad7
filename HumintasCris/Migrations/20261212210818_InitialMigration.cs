@@ -109,7 +109,8 @@ namespace HumintasCris.Migrations
                 values: new object[,]
                 {
                     { 1, "cris@gmail.com", "Cristofer Mendez", new DateTime(2026, 11, 11, 9, 30, 0, 0, DateTimeKind.Utc), 5.0m },
-                    { 2, "Maria@gmail.com", "Maria Juarez", new DateTime(2026, 11, 11, 10, 0, 0, 0, DateTimeKind.Utc), 35.0m }
+                    { 2, "Maria@gmail.com", "Maria Juarez", new DateTime(2026, 11, 11, 10, 0, 0, 0, DateTimeKind.Utc), 35.0m },
+                    { 3, "lucSky@gmail.com", "Luk CaminaCielos", new DateTime(2026, 11, 11, 10, 15, 0, 0, DateTimeKind.Utc), 5.5m }
                 });
 
             migrationBuilder.InsertData(
@@ -119,7 +120,8 @@ namespace HumintasCris.Migrations
                 {
                     { 1, 1, "Huminta Hervida", 3.5m, 50 },
                     { 2, 2, "Refresco de Pelón", 1.5m, 25 },
-                    { 3, 2, "Refresco de Linaza", 1.5m, 4 }
+                    { 3, 2, "Refresco de Linaza", 1.5m, 3 },
+                    { 4, 1, "Huminta al Horno", 4.0m, 5 }
                 });
 
             migrationBuilder.InsertData(
@@ -129,7 +131,9 @@ namespace HumintasCris.Migrations
                 {
                     { 1, 1, 1, 3.5m, 1, 3.5m },
                     { 2, 1, 1, 1.5m, 2, 1.5m },
-                    { 3, 10, 2, 3.5m, 1, 35.0m }
+                    { 3, 10, 2, 3.5m, 1, 35.0m },
+                    { 4, 1, 3, 4.0m, 4, 4.0m },
+                    { 5, 1, 3, 1.5m, 2, 1.5m }
                 });
 
             migrationBuilder.CreateIndex(

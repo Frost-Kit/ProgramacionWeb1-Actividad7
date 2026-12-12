@@ -98,7 +98,7 @@ public class PedidoRepository(HumintasCrisDbContext context) : IPedidoRepository
             
             await context.Productos
                 .AsNoTracking()
-                .Where(p => p.Stock < 5)
+                .Where(p => p.Stock <= 5)
                 .Select(p => new StockCriticoDto(
                     p.Id,
                     p.Nombre,

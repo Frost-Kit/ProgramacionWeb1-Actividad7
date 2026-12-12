@@ -93,6 +93,13 @@ public class HumintasCrisDbContext(DbContextOptions<HumintasCrisDbContext> optio
                     ClienteNombre = "Maria Juarez", 
                     Fecha = new DateTime(2026, 11, 11, 10, 0, 0, DateTimeKind.Utc),
                     Total = 35.0m
+                },
+                new Pedido
+                {
+                    Id = 3, ClienteEmail = "lucSky@gmail.com", 
+                    ClienteNombre = "Luk CaminaCielos", 
+                    Fecha = new DateTime(2026, 11, 11, 10, 15, 0, DateTimeKind.Utc),
+                    Total = 5.5m
                 }
             );
         });
@@ -114,6 +121,14 @@ public class HumintasCrisDbContext(DbContextOptions<HumintasCrisDbContext> optio
                 new DetallePedido
                 {
                     Id = 3, PedidoId = 2, ProductoId = 1, PrecioUnitario = 3.5m, Cantidad = 10, Subtotal = 35.0m
+                },
+                new DetallePedido
+                {
+                    Id = 4, PedidoId = 3, ProductoId = 4, PrecioUnitario = 4.0m, Cantidad = 1, Subtotal = 4.0m
+                },
+                new DetallePedido
+                {
+                    Id = 5, PedidoId = 3, ProductoId = 2, PrecioUnitario = 1.5m, Cantidad = 1, Subtotal = 1.5m
                 }
             );
         });

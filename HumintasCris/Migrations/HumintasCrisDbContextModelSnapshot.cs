@@ -117,6 +117,24 @@ namespace HumintasCris.Migrations
                             PrecioUnitario = 3.5m,
                             ProductoId = 1,
                             Subtotal = 35.0m
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Cantidad = 1,
+                            PedidoId = 3,
+                            PrecioUnitario = 4.0m,
+                            ProductoId = 4,
+                            Subtotal = 4.0m
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Cantidad = 1,
+                            PedidoId = 3,
+                            PrecioUnitario = 1.5m,
+                            ProductoId = 2,
+                            Subtotal = 1.5m
                         });
                 });
 
@@ -168,6 +186,14 @@ namespace HumintasCris.Migrations
                             ClienteNombre = "Maria Juarez",
                             Fecha = new DateTime(2026, 11, 11, 10, 0, 0, 0, DateTimeKind.Utc),
                             Total = 35.0m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ClienteEmail = "lucSky@gmail.com",
+                            ClienteNombre = "Luk CaminaCielos",
+                            Fecha = new DateTime(2026, 11, 11, 10, 15, 0, 0, DateTimeKind.Utc),
+                            Total = 5.5m
                         });
                 });
 
@@ -220,6 +246,22 @@ namespace HumintasCris.Migrations
                             Nombre = "Refresco de Pelón",
                             Precio = 1.5m,
                             Stock = 25
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CategoriaId = 2,
+                            Nombre = "Refresco de Linaza",
+                            Precio = 1.5m,
+                            Stock = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CategoriaId = 1,
+                            Nombre = "Huminta al Horno",
+                            Precio = 4.0m,
+                            Stock = 5
                         });
                 });
 
