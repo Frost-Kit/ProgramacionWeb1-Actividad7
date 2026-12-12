@@ -1,0 +1,6 @@
+@HumintasCris_HostAddress = http://localhost:5107
+
+GET {{HumintasCris_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
