@@ -52,3 +52,7 @@ Content-Type: application/json
     }
   ]
 }
+
+### 4. Reporte (debe dar 200 Ok)
+GET {{HumintasCris_HostAddress}}/api/reportes/consultar
+Accept: application/json
