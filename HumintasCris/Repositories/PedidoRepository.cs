@@ -2,6 +2,7 @@ using HumintasCris.Data;
 using HumintasCris.DTOs;
 using HumintasCris.Interfaces;
 using HumintasCris.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace HumintasCris.Repositories;
 
@@ -29,11 +30,13 @@ public class PedidoRepository(HumintasCrisDbContext context) : IPedidoRepository
 
                 if (producto == null)
                 {
+                    await transaction.RollbackAsync();
                     return (false, $"El producto con ID:{detalle.ProductoId} no fue encontrado", 404, null);
                 }
 
                 if (producto.Stock < detalle.Cantidad)
                 {
+                    await transaction.RollbackAsync();
                     return (false, $"No hay suficiente stock de {producto.Nombre}", 409, null);
                 }
 
@@ -73,8 +76,34 @@ public class PedidoRepository(HumintasCrisDbContext context) : IPedidoRepository
         }
     }
 
-    public Task<ResumenHumintasCrisDto> ObtenerResumenAnaliticoAsync()
+    public async Task<ResumenHumintasCrisDto> ObtenerResumenAnaliticoAsync()
     {
-        throw new NotImplementedException();
+        return new ResumenHumintasCrisDto(
+            await context.Pedidos.AsNoTracking().SumAsync(x => x.Total),
+            
+            await context.Pedidos.AsNoTracking().CountAsync(),
+            
+            await context.DetallesPedidos
+                .AsNoTracking()
+                .GroupBy(d => new { d.ProductoId, d.Producto.Nombre })
+                .OrderByDescending(g => g.Sum(x => x.Cantidad))
+                .Select(g => new TopProductoDto(
+                    g.Key.ProductoId,
+                    g.Key.Nombre,
+                    g.Sum(x => x.Cantidad),
+                    g.Sum(x => x.Subtotal)
+                ))
+                .Take(3)
+                .ToListAsync(),
+            
+            await context.Productos
+                .AsNoTracking()
+                .Where(p => p.Stock < 5)
+                .Select(p => new StockCriticoDto(
+                    p.Id,
+                    p.Nombre,
+                    p.Stock
+                ))
+                .ToListAsync());
     }
 }

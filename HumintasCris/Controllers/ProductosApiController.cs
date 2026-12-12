@@ -5,11 +5,8 @@ namespace HumintasCris.Controllers;
 
 [ApiController]
 [Route("api/productos")]
-public class ProductosApiController : ControllerBase
+public class ProductosApiController(IProductoRepository repo) : ControllerBase
 {
-    private readonly IProductoRepository _repo;
-    public ProductosApiController(IProductoRepository repo) => _repo = repo;
-
     // SERVICIO 1: GET/api/productos/buscar?categoriaId=1&precioMax=100&soloDisponibles=true
     [HttpGet("buscar")]
     public async Task<IActionResult> Buscar(
@@ -18,7 +15,7 @@ public class ProductosApiController : ControllerBase
         [FromQuery] bool? soloDisponibles,
         [FromQuery] string? termino)
     {
-        var resultado = await _repo.BuscarCatalogoAsync(categoriaId, precioMax, soloDisponibles, termino);
+        var resultado = await repo.BuscarCatalogoAsync(categoriaId, precioMax, soloDisponibles, termino);
         return Ok(resultado);
     }
 } 

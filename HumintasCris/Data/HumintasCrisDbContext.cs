@@ -59,6 +59,16 @@ public class HumintasCrisDbContext(DbContextOptions<HumintasCrisDbContext> optio
                 {
                     Id = 2, Nombre = "Refresco de Pelón", CategoriaId = 2,
                     Precio = 1.5m, Stock = 25
+                },
+                new Producto
+                {
+                    Id = 3, Nombre = "Refresco de Linaza", CategoriaId = 2,
+                    Precio = 1.5m, Stock = 3
+                },
+                new Producto
+                {
+                    Id = 4, Nombre = "Huminta al Horno", CategoriaId = 1,
+                    Precio = 4.0m, Stock = 5
                 }
             );
         });
